@@ -48,6 +48,7 @@ Content-type: application/json
 ## Articles and Comments
 * get  '/post/:id/non_parsed'
 Отправлять ничего не нада
+
 Страница в виде джсон:
 ```
 {
@@ -79,13 +80,14 @@ Content-type: application/json
   type : вариация типов представлена ниже,
   minDate : дата в виде строки (хз что тут можно кидать, 
             я не уверен, можно нул кинуть тогда она будет выставленная как 1999 год)
+  [author]: int
 }
 ```
 вариации типов:
 1. 'rating' - наибольшему рейтингу
 1. 'date' - наисвежайшие новости
 1. 'interested' - наиболее интересные
-1. 'author' - выдает 
+1. 'author' - выдает по автору
 
 * post '/createArticle'
 необходимо быть авторизованным
@@ -97,6 +99,7 @@ Content-type: application/json
   content
 }
 ```
+На выход: тоже что и не распарсеной страницы
 
 * post '/post/:id/update'
 необходимо быть авторизованным
