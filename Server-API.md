@@ -1,3 +1,6 @@
+## Техническая информация запросов
+Content-type: application/json
+
 ## Get Page
 на данный момент отправляются отрендеренный хтмл
 * / - сервер отправляет: index
@@ -5,7 +8,6 @@
 * /sign_In - сервер отправляет: signin
 * /home сервер - отправляет: home
 * /createArticle - сервер отправляет: createArticle
-* /logout - сервер отправляет: logout
 * /post/:id/ - сервер отправляет: article
 * /author/:login - сервер отправляет: authorProfile
 ## Авторизация и регистрация пользователя
@@ -17,6 +19,13 @@
   password : string
 }
 ```
+Валидный пример:
+```
+{
+  "email": "avdeev@gmail.com",
+  "password": "password"
+}
+```
 
 * post '/register'
 ```
@@ -26,11 +35,20 @@
   password : string
 }
 ```
+Валидный пример:
+```
+{
+  "email": "avdeev@gmail.com",
+  "login": "nikita",
+  "password": "password"
+}
+```
+* /logout - деавторизация, просто пошли
 
 ## Articles and Comments
 * get  '/post/:id/non_parsed'
-
-Страница в виде джсон
+Отправлять ничего не нада
+Страница в виде джсон:
 ```
 {
   id : int,
@@ -64,10 +82,10 @@
 }
 ```
 вариации типов:
-1. 'rating'
-1. 'date'
-1. 'interested'
-1. 'author'
+1. 'rating' - наибольшему рейтингу
+1. 'date' - наисвежайшие новости
+1. 'interested' - наиболее интересные
+1. 'author' - выдает 
 
 * post '/createArticle'
 необходимо быть авторизованным
