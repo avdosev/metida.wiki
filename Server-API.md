@@ -11,7 +11,6 @@ Content-type: application/json
 * /post/:id/ - сервер отправляет: article
 * /author/:login - сервер отправляет: authorProfile
 ## Авторизация и регистрация пользователя
-
 * post '/sign_In'
 ```
 {
@@ -43,6 +42,10 @@ Content-type: application/json
   "password": "password"
 }
 ```
+
+** нюанс **
+при возникновении ошибки они посылают 401(не точно) ответ и в боди лижет текст с ошибкой
+
 * /logout - деавторизация, просто пошли
 
 ## Articles and Comments
