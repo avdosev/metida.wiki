@@ -99,7 +99,7 @@ Content-type: application/json
 {
   header,
   disclaimer,
-  content
+  art - тело статьи
 }
 ```
 На выход: тоже что и не распарсеной страницы
@@ -111,6 +111,6 @@ Content-type: application/json
 {
   header : string (max length 255),
   disclaimer  : string (max length 2k),
-  content : string (max length 65k)
+  art : string (max length 65k)
 }
 ```
