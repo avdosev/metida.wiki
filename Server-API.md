@@ -69,7 +69,9 @@ Content-type: application/json
 ```
 
 * delete '/post/:id'
+
 необходимо быть авторизованным
+
 на вход
 ```
 {
@@ -96,8 +98,11 @@ Content-type: application/json
 1. 'author' - выдает по автору
 
 * post '/article'
+
 создается новая статейка
+
 необходимо быть авторизованным
+
 на вход
 ```
 {
@@ -109,7 +114,9 @@ Content-type: application/json
 На выход: тоже что и не распарсеной страницы
 
 * put '/post/:id'
+
 необходимо быть авторизованным
+
 на вход
 ```
 {
@@ -120,8 +127,10 @@ Content-type: application/json
 ```
 ## Comments
 * get /post/:id/comments
+
 получишь все комментарии страницы
 * post /post/:id/comments
+
 создашь комментарий
 ```
 {
@@ -130,7 +139,11 @@ Content-type: application/json
 }
 ```
 * delete /post/:id/comments
+
 удалишь
+
 на вход айдишник коммента
+
 * put /post/:id/comments
+
 тоже что при создании
