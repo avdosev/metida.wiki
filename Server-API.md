@@ -50,7 +50,7 @@ Content-type: application/json
 
 
 **далее все идет в под адресе /api**
-## Articles and Comments
+## Articles
 
 * get  '/post/:id/'
 Отправлять ничего не нада
@@ -96,6 +96,7 @@ Content-type: application/json
 1. 'author' - выдает по автору
 
 * post '/article'
+создается новая статейка
 необходимо быть авторизованным
 на вход
 ```
@@ -117,3 +118,19 @@ Content-type: application/json
   art : string (max length 65k)
 }
 ```
+## Comments
+* get /post/:id/comments
+получишь все комментарии страницы
+* post /post/:id/comments
+создашь комментарий
+```
+{
+  comment: string (max length 65(???)k)
+  answeringId: int||null (null если комментарий оригинальный, если нет то это ответ на другой коммент у которого есть id)
+}
+```
+* delete /post/:id/comments
+удалишь
+на вход айдишник коммента
+* put /post/:id/comments
+тоже что при создании
