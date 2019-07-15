@@ -48,8 +48,11 @@ Content-type: application/json
 
 * /logout - деавторизация, просто пошли
 
+
+**далее все идет в под адресе /api**
 ## Articles and Comments
-* get  '/post/:id/non_parsed'
+
+* get  '/post/:id/'
 Отправлять ничего не нада
 
 Страница в виде джсон:
@@ -65,7 +68,7 @@ Content-type: application/json
 }
 ```
 
-* post '/post/:id/delete'
+* delete '/post/:id'
 необходимо быть авторизованным
 на вход
 ```
@@ -73,9 +76,9 @@ Content-type: application/json
   ничего
 }
 ```
-* post '/top'
+* get '/top'
 
-на вход
+на вход (естественно надо учитывать что в боди это не кинуть)
 ```
 {
   begin : int [0, ...),
@@ -92,7 +95,7 @@ Content-type: application/json
 1. 'interested' - наиболее интересные
 1. 'author' - выдает по автору
 
-* post '/createArticle'
+* post '/article'
 необходимо быть авторизованным
 на вход
 ```
@@ -104,7 +107,7 @@ Content-type: application/json
 ```
 На выход: тоже что и не распарсеной страницы
 
-* post '/post/:id/update'
+* put '/post/:id'
 необходимо быть авторизованным
 на вход
 ```
